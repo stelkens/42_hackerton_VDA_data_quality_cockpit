@@ -1,4 +1,4 @@
-# VDA Data Quality Cockpit 🚚
+# VDA Data Quality Cockpit
 
 A **Streamlit app that shows automotive suppliers and freight carriers how well their
 logistics EDI messages conform to the VW/Audi VDA guideline** — with per-company
@@ -6,7 +6,7 @@ quality scores, concrete fix instructions per VDA field, an *arriving tomorrow*
 urgency panel, an evidence-based fix detective, ready-to-send follow-up mails and
 an offline message checker.
 
-Built for **Audi plant 21 · Ingolstadt** at the *AI x Data Supply Chain Hackathon @42 Berlin*.
+Originally built for **Audi plant 21 · Ingolstadt and Volkswagen** at the *AI x Data Supply Chain Hackathon @42 Berlin* with my hackathon team @cadenegr and @abgdnv this is my personal, further-developed version of the cockpit.
 
 Runs in two modes:
 
