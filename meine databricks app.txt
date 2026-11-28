@@ -1,0 +1,13 @@
+Fertig — die lokale Demo ist gebaut, vollständig validiert, dokumentiert und die Cloud-App läuft mit demselben Code.
+
+**Was du für GitHub hochlädst:** den kompletten Ordner `vda_dq_cockpit` (self-contained):
+
+* app.py, fixes.py, checker.py, urgency.py, agent.py, vw.py
+* local_db.py (DuckDB-Connector), make_dummy_data.py (Demo-Daten, 30 Lieferanten / 20 Speditionen, alle Features)
+* README.md (detailliert, Englisch), PRÄSENTATION.md (deutsche Folien), requirements.txt, .gitignore, `.streamlit/config.toml` (VW-Theme)
+
+Nicht hochladen: `cockpit_data.duckdb` (wird beim ersten Start erzeugt — steht im .gitignore). Die Root-Kopien von app.py/fixes.py/make_dummy_data.py sind alte Reste, brauchst du nicht.
+
+**Lokal ausprobieren** (nur das): `pip install -r requirements.txt` → `streamlit run app.py`. Login: `demo.admin@example.com` (Team-Sicht), `demo.supplier@example.com` (Kappa Systems 1370), `demo.carrier@example.com` (Carrier 5103). Chatbot ist lokal deaktiviert.
+
+**Validiert:** alle 62 ausführbaren SQL-Statements der App laufen auf DuckDB (0 Fehler), Schreibpfade (Entscheidungen, Korrekturen, Mails) funktionieren, Headless-Seitentests von Start-, Lieferanten- und Speditionseite mit 0 Exceptions. Zwei echte Fixes waren nötig (GROUP BY ALL + ORDER BY CASE und `collect_set` — beide auf Databricks und DuckDB verifiziert). Cloud-Deployment [01f1eb792f651e4ab3965c683f67e04c](https://vda-dq-cockpit-stelkens-7474655564802125.aws.databricksapps.com) läuft.

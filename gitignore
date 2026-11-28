@@ -1,0 +1,6 @@
+# generated demo database - created by make_dummy_data.py on first run
+cockpit_data.duckdb
+
+__pycache__/
+*.pyc
+.DS_Store

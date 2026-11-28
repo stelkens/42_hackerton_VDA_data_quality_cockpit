@@ -1,0 +1,8 @@
+databricks-sdk>=0.56.0
+databricks-sql-connector>=3.4.0
+streamlit>=1.42.0
+pandas
+pyarrow
+# local demo mode (DuckDB file instead of a Databricks SQL warehouse)
+duckdb>=1.0
+
