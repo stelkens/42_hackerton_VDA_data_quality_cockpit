@@ -6,12 +6,9 @@ quality scores, concrete fix instructions per VDA field, an *arriving tomorrow*
 urgency panel, an evidence-based fix detective, ready-to-send follow-up mails and
 an offline message checker.
 
-Originally built for **Audi plant 21 · Ingolstadt and Volkswagen** at the *AI x Data Supply Chain Hackathon @42 Berlin* with my hackathon team @cadenegr
-and @abgdnv. This repository contains my personal, further-developed version of the original hackathon project.
-
 ## Development approach & contributions
 
-The original prototype was developed during the *AI x Data Supply Chain Hackathon @42 Berlin* by my team @cadenegr, @abgdnv and me for **Audi plant 21 · Ingolstadt and Volkswagen**. Building on my teammate's (@cadenegr) initial data quality assessment dashboard, I expanded the concept into a more comprehensive Data Quality Cockpit.
+The original prototype was developed during the *AI x Data Supply Chain Hackathon @42 Berlin* by my team @cadenegr, @abgdnv and me for **Audi plant 21 · Ingolstadt and Volkswagen**. Building on my teammate's (@cadenegr) initial data quality assessment dashboard, I expanded the concept into a more comprehensive Data Quality Cockpit. This repository contains my personal, further-developed version of the original hackathon project.
 
 My contributions focused on product development, feature conception, UI/UX design and functional expansion:
 
