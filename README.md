@@ -7,9 +7,26 @@ urgency panel, an evidence-based fix detective, ready-to-send follow-up mails an
 an offline message checker.
 
 Originally built for **Audi plant 21 · Ingolstadt and Volkswagen** at the *AI x Data Supply Chain Hackathon @42 Berlin* with my hackathon team @cadenegr
-and @abgdnv — this is my personal, further-developed version of the cockpit.
+and @abgdnv. This repository contains my personal, further-developed version of the original hackathon project.
 
-Runs in two modes:
+## Development approach & contributions
+
+The original prototype was developed during the *AI x Data Supply Chain Hackathon @42 Berlin* by my team @cadenegr, @abgdnv and me for **Audi plant 21 · Ingolstadt and Volkswagen**. Building on my teammate's (@cadenegr) initial data quality assessment dashboard, I expanded the concept into a more comprehensive Data Quality Cockpit.
+
+My contributions focused on product development, feature conception, UI/UX design and functional expansion:
+
+- **Product concept & UI/UX:** Developed the overall product vision, visual concept, dashboard design and user experience.
+- **Team overview:** Designed a central dashboard providing an overview of data quality across suppliers and freight carriers.
+- **Company performance ranking:** Introduced best- and worst-performing company rankings to make quality differences transparent.
+- **Automated fix recommendations:** Expanded the original quality assessment with concrete suggestions for correcting data errors.
+- **Early warning system:** Designed a proactive monitoring feature to identify critical upcoming deliveries and unresolved data quality issues.
+- **Automated email notifications:** Designed and developed an email workflow that uses early warning signals to trigger proactive follow-up communication with suppliers and carriers.
+- **Application structure:** Defined additional pages, navigation, user interactions and workflows.
+- **Further development:** Extended and refined the original hackathon prototype into my own version of the cockpit.
+
+**Development approach:** AI-assisted coding was used throughout the implementation. I defined the features, functional requirements, design decisions and development direction, while AI tools supported code generation and technical implementation.
+
+## Runs in two modes:
 
 * **Databricks App** (production): Streamlit on Databricks Apps, data in Unity Catalog
   (Delta), LLM assistant via a Databricks model endpoint + Genie space.
