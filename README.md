@@ -1,4 +1,4 @@
-# VDA Data Quality Cockpit
+# VDA Data Quality Cockpit 🚚
 
 A **Streamlit app that shows automotive suppliers and freight carriers how well their
 logistics EDI messages conform to the VW/Audi VDA guideline** — with per-company
@@ -6,8 +6,7 @@ quality scores, concrete fix instructions per VDA field, an *arriving tomorrow*
 urgency panel, an evidence-based fix detective, ready-to-send follow-up mails and
 an offline message checker.
 
-Originally built for **Audi plant 21 · Ingolstadt and Volkswagen** at the *AI x Data Supply Chain Hackathon @42 Berlin* with my hackathon team @cadenegr and @abgdnv. 
-I have continued developing it on my own since, so this repo is my personal version of the VDA Data Quality Cockpit.
+Built for **Audi plant 21 · Ingolstadt** at the *AI x Data Supply Chain Hackathon @42 Berlin*.
 
 Runs in two modes:
 
@@ -22,9 +21,17 @@ Runs in two modes:
 ## Quick start (local demo)
 
 ```bash
+python3 -m venv .venv          # once per clone
+source .venv/bin/activate       # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 streamlit run app.py
 ```
+
+The virtual environment keeps the app's packages separate from your system
+Python. On Debian/Ubuntu, `pip install` outside a venv fails with
+`externally-managed-environment` by design — if you hit that (or `ensurepip`
+is missing), run `sudo apt install python3-venv` once, then retry. On later
+starts just re-activate: `source .venv/bin/activate` and `streamlit run app.py`.
 
 On first start the app generates `cockpit_data.duckdb` (via `make_dummy_data.py`) with a
 full demo dataset — 30 suppliers, 20 carriers, over 4,300 messages, ~7,600 findings in
