@@ -105,18 +105,7 @@ On first start the app generates `cockpit_data.duckdb` (via `make_dummy_data.py`
 full demo dataset — 30 suppliers, 20 carriers, over 4,300 messages, ~7,600 findings in
 June 2026. Nothing else is needed.
 
-Log in as (browsing works without login):
-
-| Demo account | Role | Sees |
-| --- | --- | --- |
-| `demo.admin@example.com` | admin / team | everything incl. team urgency panel |
-| `demo.supplier@example.com` | supplier | one mid-tier supplier's cockpit |
-| `demo.carrier@example.com` | carrier | one flawed carrier's cockpit |
-
-Set the login user with the environment variable `COCKPIT_DEV_EMAIL`
-(e.g. `COCKPIT_DEV_EMAIL=demo.supplier@example.com streamlit run app.py`).
-Other environment variables: `COCKPIT_DB` (path to the DuckDB file, default: next to
-`app.py`). The mode switches automatically: no `DATABRICKS_HOST` → local DuckDB mode.
+You are automatically logged in as admin.
 
 ### Recommended demo flow
 
@@ -198,11 +187,11 @@ The full catalog (all 28 rules with field paths and fixes) is embedded in
 ```
                     Databricks (production)                     Local demo (this repo)
   ┌──────────────────────────────────────────┐   ┌──────────────────────────────┐
-  │ zip exports → ingestion → Unity Catalog   │   │ make_dummy_data.py            │
-  │ Delta tables (msg_*, findings, rules, …)  │   │  → cockpit_data.duckdb        │
+  │ zip exports → ingestion → Unity Catalog  │   │ make_dummy_data.py           │
+  │ Delta tables (msg_*, findings, rules, …) │   │  → cockpit_data.duckdb       │
   │        ↓                                 │   │        ↓                     │
-  │ Databricks App: Streamlit (this code)     │   │ streamlit run app.py         │
-  │  + SQL warehouse, model endpoint, Genie   │   │  (same code, DuckDB via       │
+  │ Databricks App: Streamlit (this code)    │   │ streamlit run app.py         │
+  │  + SQL warehouse, model endpoint, Genie  │   │  (same code, DuckDB via      │
   │                                          │   │   local_db.py, no AI parts)  │
   └──────────────────────────────────────────┘   └──────────────────────────────┘
 ```
