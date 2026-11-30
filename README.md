@@ -1,4 +1,4 @@
-# VDA Data Quality Cockpit 🚚
+# VDA Data Quality Cockpit
 
 A **Streamlit app that shows automotive suppliers and freight carriers how well their
 logistics EDI messages conform to the VW/Audi VDA guideline** — with per-company
@@ -6,7 +6,8 @@ quality scores, concrete fix instructions per VDA field, an *arriving tomorrow*
 urgency panel, an evidence-based fix detective, ready-to-send follow-up mails and
 an offline message checker.
 
-Built for **Audi plant 21 · Ingolstadt** at the *AI x Data Supply Chain Hackathon @42 Berlin*.
+Originally built for **Audi plant 21 · Ingolstadt and Volkswagen** at the *AI x Data Supply Chain Hackathon @42 Berlin* with my hackathon team @cadenegr
+and @abgdnv — this is my personal, further-developed version of the cockpit.
 
 Runs in two modes:
 
@@ -22,10 +23,12 @@ Runs in two modes:
 
 ### 1. Install prerequisites (Ubuntu/Debian)
 
-Install the required Python packages:
+Install the required system packages:
 
-    sudo apt update
-    sudo apt install python3-venv python3-full
+```bash
+sudo apt update
+sudo apt install python3-venv python3-full
+```
 
 This step is only required once per system.
 
@@ -33,56 +36,70 @@ This step is only required once per system.
 
 Run this command from the project directory:
 
-    python3 -m venv .venv
+```bash
+python3 -m venv .venv
+```
 
 This only needs to be done once per clone.
 
 ### 3. Activate the virtual environment
 
-**Linux / macOS:**
+Linux / macOS:
 
-    source .venv/bin/activate
+```bash
+source .venv/bin/activate
+```
 
-**Windows:**
+Windows:
 
-    .venv\Scripts\activate
+```
+.venv\Scripts\activate
+```
 
 Once activated, your terminal should show `(.venv)`.
 
 ### 4. Install dependencies
 
-    python -m pip install --upgrade pip
-    pip install -r requirements.txt
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
 
 ### 5. Start the Streamlit application
 
-    streamlit run app.py
+```bash
+streamlit run app.py
+```
 
 The application should now open in your browser.
 
 ### Starting the project again (subsequent runs)
 
-Once the virtual environment has been created and dependencies have been installed, you do not need to repeat the installation steps.
+Once the virtual environment has been created and dependencies have been
+installed, you do not need to repeat the installation steps. Simply activate
+the environment and start the application:
 
-Simply activate the environment and start the application:
+Linux / macOS:
 
-**Linux / macOS:**
+```bash
+source .venv/bin/activate
+streamlit run app.py
+```
 
-    source .venv/bin/activate
-    streamlit run app.py
+Windows:
 
-**Windows:**
+```
+.venv\Scripts\activate
+streamlit run app.py
+```
 
-    .venv\Scripts\activate
-    streamlit run app.py
+> **Note**
+> The virtual environment keeps the app's Python packages separate from your system Python.
+> On Debian/Ubuntu, installing packages globally with `pip` is restricted by design
+> (`externally-managed-environment`). Always activate the project's virtual environment
+> before installing dependencies.
 
-### Note
-
-The virtual environment keeps the app's Python packages separate from your system Python.
-
-On Debian/Ubuntu, installing packages globally with `pip` is restricted by design (`externally-managed-environment`). Always activate the project's virtual environment before installing dependencies.
-
-### The Demo
+## The demo
 
 On first start the app generates `cockpit_data.duckdb` (via `make_dummy_data.py`) with a
 full demo dataset — 30 suppliers, 20 carriers, over 4,300 messages, ~7,600 findings in
@@ -112,7 +129,9 @@ Other environment variables: `COCKPIT_DB` (path to the DuckDB file, default: nex
 4. **A carrier cockpit** — same, plus placeholder detection on truck statuses.
 5. **Message checker** — paste a VDA4933/4945/4987 JSON and see every rule verdict.
    Runs offline; nothing is stored.
-6. A **totally clean firm** shows how the app skips empty sections instead of showing noise.
+6. A **company without errors** (e.g. *Alpha Automotive 1000*: no errors, only two
+   warnings) shows how the app holds back info-level noise — info findings only appear
+   once a company has no errors left.
 
 ---
 

@@ -169,6 +169,26 @@ st.markdown(
     '%3Ccircle cx=\'47\' cy=\'48\' r=\'5\' fill=\'white\'/%3E%3C/svg%3E">',
     unsafe_allow_html=True)
 
+# keep internal navigation (?view=… / ?company=… links) in the SAME browser tab:
+# some Streamlit versions and embedding hosts render markdown links with
+# target="_blank"; strip that from our internal links so the cockpit navigates
+# in place. External links keep their normal behaviour. No-op if nothing is forced.
+_nav_fix = (
+    "<script>try{"
+    "const d=window.parent.document;"
+    "const fix=()=>d.querySelectorAll('a[target]').forEach(a=>{"
+    "if((a.getAttribute('href')||'').startsWith('?'))a.removeAttribute('target');});"
+    "fix();new MutationObserver(fix).observe(d.body,{childList:true,subtree:true});"
+    "}catch(e){}</script>")
+try:
+    st.iframe(_nav_fix, height=1)  # modern Streamlit; 1px = invisible (0 is rejected there)
+except Exception:
+    try:
+        from streamlit.components.v1 import html as _raw_html  # older Streamlit versions
+        _raw_html(_nav_fix, height=0)
+    except Exception:
+        pass
+
 
 if not LOCAL:
 

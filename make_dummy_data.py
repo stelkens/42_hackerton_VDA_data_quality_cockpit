@@ -360,20 +360,24 @@ def build(path=DB_PATH):
     def score_rows(df, code_col, role, extra):
         rows = []
         for code, disp, n33, n45, n87 in extra:
-            f = df[df[code_col] == code]
+            # score only the firm's OWN faults (responsible), like the real pipeline —
+            # findings on other firms' messages (e.g. 4945 truck statuses) don't count
+            f = df[(df[code_col] == code) & (df["responsible"] == role)]
             n_msg = n33 + n45 + n87
             bad_msgs = (set(f.loc[f["severity"].isin(["error", "warning"]), "message_key"].astype(str))
                         if not f.empty else set())
             cats = {}
             for cat in ("matching", "completeness", "format"):
                 cf = f[(f["category"] == cat) & (f["severity"].isin(["error", "warning"]))]
-                cats[cat] = round(100 * (1 - (cf["message_key"].nunique() / n_msg)), 1) if n_msg else 100.0
+                # clamp at 0 like the real pipeline: findings can sit on more messages
+                # (e.g. 4945 truck statuses referencing this supplier) than the firm sent
+                cats[cat] = max(0.0, round(100 * (1 - (cf["message_key"].nunique() / n_msg)), 1)) if n_msg else 100.0
             q = round(0.4 * cats["matching"] + 0.3 * cats["completeness"] + 0.3 * cats["format"], 1)
             top = f.groupby("rule_id").size().sort_values(ascending=False).head(3)
             rows.append(dict(**{f"{code_col}": code}, name=disp, display_name=disp, n_4933=n33, n_4945=n45,
                              n_4987=n87, n_messages=n_msg, n_with_errors=len(bad_msgs), quality_score=q,
                              score_matching=cats["matching"], score_completeness=cats["completeness"],
-                             score_format=cats["format"], error_free_pct=round(100 * (1 - len(bad_msgs) / n_msg), 1) if n_msg else 100.0,
+                             score_format=cats["format"], error_free_pct=max(0.0, round(100 * (1 - len(bad_msgs) / n_msg), 1)) if n_msg else 100.0,
                              n_errors=int((f["severity"] == "error").sum()),
                              n_warnings=int((f["severity"] == "warning").sum()),
                              n_info=int((f["severity"] == "info").sum()),
