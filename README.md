@@ -238,10 +238,10 @@ in `local_db.py`: `:name` → `$name` placeholders, `to_date` / `collect_set` ma
 | `fixes.py` | fix suggestions, decisions, corrections editor, detective quality |
 | `checker.py` | offline VDA message checker |
 | `agent.py` | the AI assistant's tools (Databricks-only feature) |
-| `vw.py` | VW-style design helpers (icons, LED chips, tables) |
+| `vw.py` | design helpers (icons, LED chips, tables) |
 | `local_db.py` | DuckDB connector for local mode (placeholders, macros) |
 | `make_dummy_data.py` | generates the demo dataset incl. the real 28-rule catalog |
-| `.streamlit/config.toml` | VW light theme |
+| `.streamlit/config.toml` | light theme |
 | `requirements.txt` | dependencies |
 
 Not needed in the repo: `cockpit_data.duckdb` (generated on first run, see `.gitignore`).
