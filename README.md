@@ -20,18 +20,69 @@ Runs in two modes:
 
 ## Quick start (local demo)
 
-```bash
-python3 -m venv .venv          # once per clone
-source .venv/bin/activate       # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-streamlit run app.py
-```
+### 1. Install prerequisites (Ubuntu/Debian)
 
-The virtual environment keeps the app's packages separate from your system
-Python. On Debian/Ubuntu, `pip install` outside a venv fails with
-`externally-managed-environment` by design — if you hit that (or `ensurepip`
-is missing), run `sudo apt install python3-venv` once, then retry. On later
-starts just re-activate: `source .venv/bin/activate` and `streamlit run app.py`.
+Install the required Python packages:
+
+    sudo apt update
+    sudo apt install python3-venv python3-full
+
+This step is only required once per system.
+
+### 2. Create a virtual environment
+
+Run this command from the project directory:
+
+    python3 -m venv .venv
+
+This only needs to be done once per clone.
+
+### 3. Activate the virtual environment
+
+**Linux / macOS:**
+
+    source .venv/bin/activate
+
+**Windows:**
+
+    .venv\Scripts\activate
+
+Once activated, your terminal should show `(.venv)`.
+
+### 4. Install dependencies
+
+    python -m pip install --upgrade pip
+    pip install -r requirements.txt
+
+### 5. Start the Streamlit application
+
+    streamlit run app.py
+
+The application should now open in your browser.
+
+### Starting the project again (subsequent runs)
+
+Once the virtual environment has been created and dependencies have been installed, you do not need to repeat the installation steps.
+
+Simply activate the environment and start the application:
+
+**Linux / macOS:**
+
+    source .venv/bin/activate
+    streamlit run app.py
+
+**Windows:**
+
+    .venv\Scripts\activate
+    streamlit run app.py
+
+### Note
+
+The virtual environment keeps the app's Python packages separate from your system Python.
+
+On Debian/Ubuntu, installing packages globally with `pip` is restricted by design (`externally-managed-environment`). Always activate the project's virtual environment before installing dependencies.
+
+### The Demo
 
 On first start the app generates `cockpit_data.duckdb` (via `make_dummy_data.py`) with a
 full demo dataset — 30 suppliers, 20 carriers, over 4,300 messages, ~7,600 findings in
